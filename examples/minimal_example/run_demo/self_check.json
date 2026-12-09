@@ -1,0 +1,405 @@
+{
+  "pptx": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
+  "total_checks": 66,
+  "passed": 66,
+  "failed": 0,
+  "overall": "pass",
+  "checks": [
+    {
+      "name": "slide_count",
+      "page": "all",
+      "status": "pass",
+      "detail": "slides=7 plan_pages=7"
+    },
+    {
+      "name": "figure_numbering",
+      "page": "all",
+      "status": "pass",
+      "detail": "plan=['图1'] manifest=['图1']"
+    },
+    {
+      "name": "slide_layout_relation",
+      "page": 1,
+      "status": "pass",
+      "detail": "rels=['/ppt/slideLayouts/slideLayout1.xml']"
+    },
+    {
+      "name": "layout_matches_record",
+      "page": 1,
+      "status": "pass",
+      "detail": "recorded=/ppt/slideLayouts/slideLayout1.xml"
+    },
+    {
+      "name": "placeholder_inheritance",
+      "page": 1,
+      "status": "pass",
+      "detail": "xml_ph=2 recorded=2"
+    },
+    {
+      "name": "title_present",
+      "page": 1,
+      "status": "pass",
+      "detail": "title=封面"
+    },
+    {
+      "name": "claim_present",
+      "page": 1,
+      "status": "pass",
+      "detail": "probe=示例材料（非正式案例；仅用于"
+    },
+    {
+      "name": "shapes_within_page",
+      "page": 1,
+      "status": "pass",
+      "detail": "all within page"
+    },
+    {
+      "name": "font_size_floor",
+      "page": 1,
+      "status": "pass",
+      "detail": ">= 16.0pt"
+    },
+    {
+      "name": "notes_present",
+      "page": 1,
+      "status": "pass",
+      "detail": "chars=125"
+    },
+    {
+      "name": "page_number",
+      "page": 1,
+      "status": "pass",
+      "detail": "该页型按规则不显示页码"
+    },
+    {
+      "name": "slide_layout_relation",
+      "page": 2,
+      "status": "pass",
+      "detail": "rels=['/ppt/slideLayouts/slideLayout2.xml']"
+    },
+    {
+      "name": "layout_matches_record",
+      "page": 2,
+      "status": "pass",
+      "detail": "recorded=/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "name": "placeholder_inheritance",
+      "page": 2,
+      "status": "pass",
+      "detail": "xml_ph=2 recorded=2"
+    },
+    {
+      "name": "title_present",
+      "page": 2,
+      "status": "pass",
+      "detail": "title=汇报主线"
+    },
+    {
+      "name": "claim_present",
+      "page": 2,
+      "status": "pass",
+      "detail": "probe=汇报沿研究问题 → 方法 →"
+    },
+    {
+      "name": "shapes_within_page",
+      "page": 2,
+      "status": "pass",
+      "detail": "all within page"
+    },
+    {
+      "name": "font_size_floor",
+      "page": 2,
+      "status": "pass",
+      "detail": ">= 16.0pt"
+    },
+    {
+      "name": "notes_present",
+      "page": 2,
+      "status": "pass",
+      "detail": "chars=129"
+    },
+    {
+      "name": "page_number",
+      "page": 2,
+      "status": "pass",
+      "detail": "expected=2 / 7"
+    },
+    {
+      "name": "slide_layout_relation",
+      "page": 3,
+      "status": "pass",
+      "detail": "rels=['/ppt/slideLayouts/slideLayout2.xml']"
+    },
+    {
+      "name": "layout_matches_record",
+      "page": 3,
+      "status": "pass",
+      "detail": "recorded=/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "name": "placeholder_inheritance",
+      "page": 3,
+      "status": "pass",
+      "detail": "xml_ph=2 recorded=2"
+    },
+    {
+      "name": "title_present",
+      "page": 3,
+      "status": "pass",
+      "detail": "title=研究问题"
+    },
+    {
+      "name": "claim_present",
+      "page": 3,
+      "status": "pass",
+      "detail": "probe=本文研究有限样本条件下表格结"
+    },
+    {
+      "name": "shapes_within_page",
+      "page": 3,
+      "status": "pass",
+      "detail": "all within page"
+    },
+    {
+      "name": "font_size_floor",
+      "page": 3,
+      "status": "pass",
+      "detail": ">= 16.0pt"
+    },
+    {
+      "name": "notes_present",
+      "page": 3,
+      "status": "pass",
+      "detail": "chars=189"
+    },
+    {
+      "name": "page_number",
+      "page": 3,
+      "status": "pass",
+      "detail": "expected=3 / 7"
+    },
+    {
+      "name": "slide_layout_relation",
+      "page": 4,
+      "status": "pass",
+      "detail": "rels=['/ppt/slideLayouts/slideLayout2.xml']"
+    },
+    {
+      "name": "layout_matches_record",
+      "page": 4,
+      "status": "pass",
+      "detail": "recorded=/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "name": "placeholder_inheritance",
+      "page": 4,
+      "status": "pass",
+      "detail": "xml_ph=2 recorded=2"
+    },
+    {
+      "name": "title_present",
+      "page": 4,
+      "status": "pass",
+      "detail": "title=研究方法"
+    },
+    {
+      "name": "claim_present",
+      "page": 4,
+      "status": "pass",
+      "detail": "probe=本文提出一种轻量对齐方法。该"
+    },
+    {
+      "name": "shapes_within_page",
+      "page": 4,
+      "status": "pass",
+      "detail": "all within page"
+    },
+    {
+      "name": "font_size_floor",
+      "page": 4,
+      "status": "pass",
+      "detail": ">= 16.0pt"
+    },
+    {
+      "name": "notes_present",
+      "page": 4,
+      "status": "pass",
+      "detail": "chars=175"
+    },
+    {
+      "name": "page_number",
+      "page": 4,
+      "status": "pass",
+      "detail": "expected=4 / 7"
+    },
+    {
+      "name": "slide_layout_relation",
+      "page": 5,
+      "status": "pass",
+      "detail": "rels=['/ppt/slideLayouts/slideLayout9.xml']"
+    },
+    {
+      "name": "layout_matches_record",
+      "page": 5,
+      "status": "pass",
+      "detail": "recorded=/ppt/slideLayouts/slideLayout9.xml"
+    },
+    {
+      "name": "placeholder_inheritance",
+      "page": 5,
+      "status": "pass",
+      "detail": "xml_ph=3 recorded=3"
+    },
+    {
+      "name": "title_present",
+      "page": 5,
+      "status": "pass",
+      "detail": "title=结果：图1"
+    },
+    {
+      "name": "claim_present",
+      "page": 5,
+      "status": "pass",
+      "detail": "probe=图1：不同方法在困难子集上的"
+    },
+    {
+      "name": "chart_embedded_图1",
+      "page": 5,
+      "status": "pass",
+      "detail": "hash=2c1a20c96823"
+    },
+    {
+      "name": "shapes_within_page",
+      "page": 5,
+      "status": "pass",
+      "detail": "all within page"
+    },
+    {
+      "name": "font_size_floor",
+      "page": 5,
+      "status": "pass",
+      "detail": ">= 16.0pt"
+    },
+    {
+      "name": "notes_present",
+      "page": 5,
+      "status": "pass",
+      "detail": "chars=157"
+    },
+    {
+      "name": "page_number",
+      "page": 5,
+      "status": "pass",
+      "detail": "expected=5 / 7"
+    },
+    {
+      "name": "slide_layout_relation",
+      "page": 6,
+      "status": "pass",
+      "detail": "rels=['/ppt/slideLayouts/slideLayout2.xml']"
+    },
+    {
+      "name": "layout_matches_record",
+      "page": 6,
+      "status": "pass",
+      "detail": "recorded=/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "name": "placeholder_inheritance",
+      "page": 6,
+      "status": "pass",
+      "detail": "xml_ph=2 recorded=2"
+    },
+    {
+      "name": "title_present",
+      "page": 6,
+      "status": "pass",
+      "detail": "title=局限与不确定性"
+    },
+    {
+      "name": "claim_present",
+      "page": 6,
+      "status": "pass",
+      "detail": "probe=材料未给出显式限制；以下为保"
+    },
+    {
+      "name": "shapes_within_page",
+      "page": 6,
+      "status": "pass",
+      "detail": "all within page"
+    },
+    {
+      "name": "font_size_floor",
+      "page": 6,
+      "status": "pass",
+      "detail": ">= 16.0pt"
+    },
+    {
+      "name": "notes_present",
+      "page": 6,
+      "status": "pass",
+      "detail": "chars=101"
+    },
+    {
+      "name": "page_number",
+      "page": 6,
+      "status": "pass",
+      "detail": "expected=6 / 7"
+    },
+    {
+      "name": "slide_layout_relation",
+      "page": 7,
+      "status": "pass",
+      "detail": "rels=['/ppt/slideLayouts/slideLayout2.xml']"
+    },
+    {
+      "name": "layout_matches_record",
+      "page": 7,
+      "status": "pass",
+      "detail": "recorded=/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "name": "placeholder_inheritance",
+      "page": 7,
+      "status": "pass",
+      "detail": "xml_ph=2 recorded=2"
+    },
+    {
+      "name": "title_present",
+      "page": 7,
+      "status": "pass",
+      "detail": "title=结论与要点"
+    },
+    {
+      "name": "claim_present",
+      "page": 7,
+      "status": "pass",
+      "detail": "probe=综合结果，本研究围绕以下问题"
+    },
+    {
+      "name": "shapes_within_page",
+      "page": 7,
+      "status": "pass",
+      "detail": "all within page"
+    },
+    {
+      "name": "font_size_floor",
+      "page": 7,
+      "status": "pass",
+      "detail": ">= 16.0pt"
+    },
+    {
+      "name": "notes_present",
+      "page": 7,
+      "status": "pass",
+      "detail": "chars=192"
+    },
+    {
+      "name": "page_number",
+      "page": 7,
+      "status": "pass",
+      "detail": "expected=7 / 7"
+    }
+  ]
+}
