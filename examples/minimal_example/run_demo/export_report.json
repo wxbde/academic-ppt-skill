@@ -1,0 +1,26 @@
+{
+  "pptx": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
+  "pptx_sha256": "fdaa74eeeb35f502df5177b3e045845cdd797458277191807d0bf2528383f169",
+  "slide_count": 7,
+  "exported_at": "2026-12-09T16:10:01+08:00",
+  "status": "ok",
+  "exporter": "powerpoint_com",
+  "command": "powershell.exe -NoProfile -NonInteractive -Command \"; $OutputEncoding = [Console]::OutputEncoding = [System.Text.Encoding]::UTF8; $ErrorActionPreference = 'Stop'; $app = New-Object -ComObject PowerPoint.Application; $prs = $app.Presentations.Open('D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx', $true, $false, $false); $prs.SaveAs('D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pdf', 32); $n = $prs.Slides.Count; for ($i = 1; $i -le $n; $i++) {;   $name = ('slide-{0:D2}.png' -f $i);   $prs.Slides.Item($i).Export((Join-Path 'D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\render' $name), 'PNG', 1280, 720); }; $prs.Close(); $app.Quit(); \"",
+  "warnings": [],
+  "pdf": {
+    "path": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pdf",
+    "sha256": "a2f0eff480333f670b997b65bf12d2dccdedd173580547afce90bab759f81fb5",
+    "size_bytes": 378387,
+    "page_count": 7,
+    "page_count_method": "regex"
+  },
+  "png_count": 7,
+  "render_method": "powerpoint_com_slide_export",
+  "png_files": [
+    "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\render\\slide-01.png",
+    "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\render\\slide-02.png",
+    "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\render\\slide-03.png",
+    "..."
+  ],
+  "font_substitution_check": "导出器未提供字体替换报告；需人工比对 render/*.png 与 pptx 渲染"
+}
