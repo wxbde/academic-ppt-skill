@@ -13,9 +13,9 @@
         "block": 5,
         "quote": "图1：不同方法在困难子集上的结构准确率对比。横轴为样本难度，纵轴为结构准确率。"
       },
-      "source_path": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\chart_sources\\placeholder_图1.png",
+      "source_path": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\chart_sources\\placeholder_图1.png",
       "source_origin": "placeholder_generated",
-      "adapted_path": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\charts\\chart_01_图1.png",
+      "adapted_path": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\charts\\chart_01_图1.png",
       "container_in": {
         "width": 6.0,
         "height": 4.5
@@ -23,8 +23,8 @@
       "container_source": "picture_placeholder:1",
       "fit": {
         "ok": true,
-        "source": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\chart_sources\\placeholder_图1.png",
-        "output": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\charts\\chart_01_图1.png",
+        "source": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\chart_sources\\placeholder_图1.png",
+        "output": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\charts\\chart_01_图1.png",
         "native_px": [
           1200,
           720
@@ -47,13 +47,19 @@
         "aspect_ratio_preserved": true,
         "dpi": 200
       },
-      "sha256": "2c1a20c96823b8f52cfdad41866032a139798e229e5bee2ddc3f325d78413730",
+      "sha256": "20180e61304937eccab88acdc2b3e13773ee9e21ff6ed13e54268f4da14e654a",
       "warnings": [
         "图表源文件缺失，已生成标注占位图；不得据此解读数值"
       ]
     }
   ],
   "numbering_policy": "图号来自论文题注；正文引用由 deck_plan.figure_refs 统一生成",
+  "pdf_image_scan": {
+    "enabled": false,
+    "pages": 0,
+    "watermark_images_skipped": 0,
+    "error": "not_pdf_or_missing"
+  },
   "warnings": [
     "图表源文件缺失，已生成标注占位图；不得据此解读数值"
   ]

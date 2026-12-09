@@ -41,13 +41,13 @@ python scripts/run_pipeline.py \
 
 | 文件 | 用途 |
 |---|---|
-| `deck.pptx` | 可编辑演示文件；母版/版式/占位符继承真实存在 |
+| `deck.pptx` | 可编辑演示文件；母版/版式继承真实存在；手工排版型模板的封面、正文页与图表页均为套版生成（模板校徽/色块/装饰线保留在页内）；图表页的图带图注（图号 + 原题名 + 原文页码） |
 | `deck.pdf` / `render/slide-*.png` | 导出件，用于逐页比对 |
 | `template_profile.json` | 模板母版/版式/占位符清单与主题信息 |
 | `paper_profile.json` | 论文主线、章节、图表题注与定位 |
-| `deck_plan.json` | 页级主张、要点、图号引用、讲稿、来源 |
+| `deck_plan.json` | 页级主张、要点、图号引用、讲稿、来源；`quality` 记录被丢弃的残片（`fragments_dropped`） |
 | `chart_manifest.json` | 图号、源文件、缩放比、留白、哈希 |
-| `inheritance_report.json` | 每页 slide→layout→master 关系与占位符记录 |
+| `inheritance_report.json` | 每页 slide→layout→master 关系、占位符记录；套版页另有 `stencil` 字段（来源页、复制形状数、图片数、模板视觉是否保留）；图页在 `decisions[].images[].caption` 记录图注文本与位置 |
 | `self_check.json` | 逐页一致性检查明细 |
 | `evidence_map.json` | 逐页证据映射与不可追溯数值 |
 | `deviation_report.md` | 人可读偏差/回退/不确定性汇总 |
@@ -56,9 +56,9 @@ python scripts/run_pipeline.py \
 ## 4. 关键方法
 
 1. **占位符真实继承**：用模板版式建页并写占位符；自检重新打开成品验证关系。
-2. **证据映射**：页内文字只截断不改写，每条带 `locator.page/block` 与原文 `quote`。
-3. **字号阶梯**：Pillow 实测文本高度，在 16–30pt 阶梯内取最大可行值，逐档记录。
-4. **图表 contain 缩放**：等比缩放、居中留白，哈希校验图片已嵌入。
+2. **证据映射**：页内文字只截断不改写，每条带 `locator.page/block` 与原文 `quote`；PDF 跨块切断的句子先拼回，残片丢弃并记入 `deck_plan.quality.fragments_dropped`。
+3. **字号阶梯**：Pillow 实测文本高度，在 16–30pt 阶梯内取最大可行值，逐档记录；run 标 `lang="zh-CN"` 以触发中文避头尾，句末 `。`/`…` 写入前剥掉。
+4. **图表 contain 缩放**：等比缩放、居中留白，哈希校验图片已嵌入；图页之间不复读同一句证据。
 5. **整册一致性**：页脚/页码/标题位置/留白由规则统一施加，逐页检查。
 6. **导出闭环**：导出器探测、PDF 页数校验、PNG 渲染、告警记录。
 

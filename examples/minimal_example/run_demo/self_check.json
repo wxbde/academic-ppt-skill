@@ -1,7 +1,7 @@
 {
-  "pptx": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
-  "total_checks": 66,
-  "passed": 66,
+  "pptx": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck.pptx",
+  "total_checks": 76,
+  "passed": 76,
   "failed": 0,
   "overall": "pass",
   "checks": [
@@ -39,13 +39,31 @@
       "name": "title_present",
       "page": 1,
       "status": "pass",
-      "detail": "title=封面"
+      "detail": "title=示例材料（非正式案例；仅用于演示接口与完整流程）"
+    },
+    {
+      "name": "cover_title_is_real",
+      "page": 1,
+      "status": "pass",
+      "detail": "title=示例材料（非正式案例；仅用于演示接口与完整流程）"
+    },
+    {
+      "name": "cover_no_title_duplicate",
+      "page": 1,
+      "status": "pass",
+      "detail": "body_duplicates_title=False"
     },
     {
       "name": "claim_present",
       "page": 1,
       "status": "pass",
-      "detail": "probe=示例材料（非正式案例；仅用于"
+      "detail": "probe=基于固定科研材料的证据可追溯"
+    },
+    {
+      "name": "no_empty_picture_placeholder",
+      "page": 1,
+      "status": "pass",
+      "detail": "empty_picture_placeholders=[]"
     },
     {
       "name": "shapes_within_page",
@@ -63,7 +81,7 @@
       "name": "notes_present",
       "page": 1,
       "status": "pass",
-      "detail": "chars=125"
+      "detail": "chars=116"
     },
     {
       "name": "page_number",
@@ -102,6 +120,12 @@
       "detail": "probe=汇报沿研究问题 → 方法 →"
     },
     {
+      "name": "no_empty_picture_placeholder",
+      "page": 2,
+      "status": "pass",
+      "detail": "empty_picture_placeholders=[]"
+    },
+    {
       "name": "shapes_within_page",
       "page": 2,
       "status": "pass",
@@ -117,7 +141,7 @@
       "name": "notes_present",
       "page": 2,
       "status": "pass",
-      "detail": "chars=129"
+      "detail": "chars=139"
     },
     {
       "name": "page_number",
@@ -156,6 +180,12 @@
       "detail": "probe=本文研究有限样本条件下表格结"
     },
     {
+      "name": "no_empty_picture_placeholder",
+      "page": 3,
+      "status": "pass",
+      "detail": "empty_picture_placeholders=[]"
+    },
+    {
       "name": "shapes_within_page",
       "page": 3,
       "status": "pass",
@@ -171,7 +201,7 @@
       "name": "notes_present",
       "page": 3,
       "status": "pass",
-      "detail": "chars=189"
+      "detail": "chars=149"
     },
     {
       "name": "page_number",
@@ -210,6 +240,12 @@
       "detail": "probe=本文提出一种轻量对齐方法。该"
     },
     {
+      "name": "no_empty_picture_placeholder",
+      "page": 4,
+      "status": "pass",
+      "detail": "empty_picture_placeholders=[]"
+    },
+    {
       "name": "shapes_within_page",
       "page": 4,
       "status": "pass",
@@ -225,7 +261,7 @@
       "name": "notes_present",
       "page": 4,
       "status": "pass",
-      "detail": "chars=175"
+      "detail": "chars=135"
     },
     {
       "name": "page_number",
@@ -261,13 +297,25 @@
       "name": "claim_present",
       "page": 5,
       "status": "pass",
-      "detail": "probe=图1：不同方法在困难子集上的"
+      "detail": "probe=[图1] 在公开数据集上，本"
     },
     {
       "name": "chart_embedded_图1",
       "page": 5,
       "status": "pass",
-      "detail": "hash=2c1a20c96823"
+      "detail": "on_slide=True in_package=True hash=20180e613049"
+    },
+    {
+      "name": "figure_cited_in_text_图1",
+      "page": 5,
+      "status": "pass",
+      "detail": "figure_ref=图1 appears_in_page_text=True"
+    },
+    {
+      "name": "no_empty_picture_placeholder",
+      "page": 5,
+      "status": "pass",
+      "detail": "empty_picture_placeholders=[]"
     },
     {
       "name": "shapes_within_page",
@@ -285,7 +333,7 @@
       "name": "notes_present",
       "page": 5,
       "status": "pass",
-      "detail": "chars=157"
+      "detail": "chars=202"
     },
     {
       "name": "page_number",
@@ -321,7 +369,13 @@
       "name": "claim_present",
       "page": 6,
       "status": "pass",
-      "detail": "probe=材料未给出显式限制；以下为保"
+      "detail": "probe=本文方法的局限在于对跨页表格"
+    },
+    {
+      "name": "no_empty_picture_placeholder",
+      "page": 6,
+      "status": "pass",
+      "detail": "empty_picture_placeholders=[]"
     },
     {
       "name": "shapes_within_page",
@@ -339,7 +393,7 @@
       "name": "notes_present",
       "page": 6,
       "status": "pass",
-      "detail": "chars=101"
+      "detail": "chars=146"
     },
     {
       "name": "page_number",
@@ -378,6 +432,12 @@
       "detail": "probe=综合结果，本研究围绕以下问题"
     },
     {
+      "name": "no_empty_picture_placeholder",
+      "page": 7,
+      "status": "pass",
+      "detail": "empty_picture_placeholders=[]"
+    },
+    {
       "name": "shapes_within_page",
       "page": 7,
       "status": "pass",
@@ -393,7 +453,7 @@
       "name": "notes_present",
       "page": 7,
       "status": "pass",
-      "detail": "chars=192"
+      "detail": "chars=160"
     },
     {
       "name": "page_number",

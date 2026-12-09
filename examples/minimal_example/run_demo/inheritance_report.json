@@ -1,8 +1,8 @@
 {
   "pptx": {
-    "path": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
-    "sha256": "fdaa74eeeb35f502df5177b3e045845cdd797458277191807d0bf2528383f169",
-    "size_bytes": 85858
+    "path": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck.pptx",
+    "sha256": "cc543ffa20690c8f68449050dff2d6a6ada7e64ccae3bd5fca7ba3f65f4e1087",
+    "size_bytes": 93459
   },
   "slides": [
     {
@@ -129,18 +129,18 @@
         {
           "role": "title",
           "chosen_size_pt": 30,
-          "total_height_in": 0.4917,
+          "total_height_in": 0.9833,
           "fits": true,
           "line_counts": [
-            1
+            2
           ],
           "attempts": [
             {
               "size_pt": 30,
-              "height_in": 0.4917,
+              "height_in": 0.9833,
               "fits": true,
               "line_counts": [
-                1
+                2
               ]
             }
           ],
@@ -152,20 +152,18 @@
         },
         {
           "role": "body",
-          "chosen_size_pt": 30,
-          "total_height_in": 2.5972,
+          "chosen_size_pt": 24,
+          "total_height_in": 0.7867,
           "fits": true,
           "line_counts": [
-            3,
             2
           ],
           "attempts": [
             {
-              "size_pt": 30,
-              "height_in": 2.5972,
+              "size_pt": 24,
+              "height_in": 0.7867,
               "fits": true,
               "line_counts": [
-                3,
                 2
               ]
             }
@@ -211,58 +209,39 @@
         },
         {
           "role": "body",
-          "chosen_size_pt": 24,
-          "total_height_in": 4.7433,
+          "chosen_size_pt": 22,
+          "total_height_in": 3.8006,
           "fits": true,
           "line_counts": [
             1,
-            4,
-            3,
-            3
+            2,
+            2,
+            2,
+            2
           ],
           "attempts": [
             {
-              "size_pt": 30,
-              "height_in": 7.3001,
+              "size_pt": 24,
+              "height_in": 5.2756,
               "fits": false,
               "line_counts": [
+                1,
+                3,
+                3,
                 2,
-                4,
-                4,
-                4
-              ]
-            },
-            {
-              "size_pt": 28,
-              "height_in": 6.8413,
-              "fits": false,
-              "line_counts": [
-                2,
-                4,
-                4,
-                4
-              ]
-            },
-            {
-              "size_pt": 26,
-              "height_in": 5.956,
-              "fits": false,
-              "line_counts": [
-                2,
-                4,
-                4,
                 3
               ]
             },
             {
-              "size_pt": 24,
-              "height_in": 4.7433,
+              "size_pt": 22,
+              "height_in": 3.8006,
               "fits": true,
               "line_counts": [
                 1,
-                4,
-                3,
-                3
+                2,
+                2,
+                2,
+                2
               ]
             }
           ],
@@ -307,30 +286,21 @@
         },
         {
           "role": "body",
-          "chosen_size_pt": 28,
-          "total_height_in": 4.2689,
+          "chosen_size_pt": 24,
+          "total_height_in": 1.7123,
           "fits": true,
           "line_counts": [
-            4,
-            5
+            2,
+            2
           ],
           "attempts": [
             {
-              "size_pt": 30,
-              "height_in": 5.0555,
-              "fits": false,
-              "line_counts": [
-                5,
-                5
-              ]
-            },
-            {
-              "size_pt": 28,
-              "height_in": 4.2689,
+              "size_pt": 24,
+              "height_in": 1.7123,
               "fits": true,
               "line_counts": [
-                4,
-                5
+                2,
+                2
               ]
             }
           ],
@@ -375,19 +345,19 @@
         },
         {
           "role": "body",
-          "chosen_size_pt": 30,
-          "total_height_in": 2.4583,
+          "chosen_size_pt": 24,
+          "total_height_in": 1.18,
           "fits": true,
           "line_counts": [
-            5
+            3
           ],
           "attempts": [
             {
-              "size_pt": 30,
-              "height_in": 2.4583,
+              "size_pt": 24,
+              "height_in": 1.18,
               "fits": true,
               "line_counts": [
-                5
+                3
               ]
             }
           ],
@@ -432,102 +402,35 @@
         },
         {
           "role": "body",
-          "chosen_size_pt": 16.0,
-          "total_height_in": 3.3011,
-          "fits": false,
+          "chosen_size_pt": 16,
+          "total_height_in": 0.5244,
+          "fits": true,
           "line_counts": [
-            2,
-            4,
-            2,
-            3
+            2
           ],
           "attempts": [
             {
-              "size_pt": 30,
-              "height_in": 8.775,
-              "fits": false,
-              "line_counts": [
-                3,
-                6,
-                3,
-                5
-              ]
-            },
-            {
-              "size_pt": 28,
-              "height_in": 8.2178,
-              "fits": false,
-              "line_counts": [
-                3,
-                6,
-                3,
-                5
-              ]
-            },
-            {
-              "size_pt": 26,
-              "height_in": 7.2344,
-              "fits": false,
-              "line_counts": [
-                3,
-                6,
-                3,
-                4
-              ]
-            },
-            {
-              "size_pt": 24,
-              "height_in": 6.3167,
-              "fits": false,
-              "line_counts": [
-                3,
-                5,
-                3,
-                4
-              ]
-            },
-            {
-              "size_pt": 22,
-              "height_in": 5.8251,
-              "fits": false,
-              "line_counts": [
-                3,
-                5,
-                3,
-                4
-              ]
-            },
-            {
               "size_pt": 20,
-              "height_in": 4.0223,
+              "height_in": 0.9833,
               "fits": false,
               "line_counts": [
-                2,
-                4,
-                2,
                 3
               ]
             },
             {
               "size_pt": 18,
-              "height_in": 3.6617,
+              "height_in": 0.885,
               "fits": false,
               "line_counts": [
-                2,
-                4,
-                2,
                 3
               ]
             },
             {
               "size_pt": 16,
-              "height_in": 3.3011,
-              "fits": false,
+              "height_in": 0.5244,
+              "fits": true,
               "line_counts": [
-                2,
-                4,
-                2,
-                3
+                2
               ]
             }
           ],
@@ -538,7 +441,13 @@
           }
         }
       ],
-      "images": []
+      "images": [
+        {
+          "id": "图1",
+          "mode": "picture_placeholder",
+          "idx": 1
+        }
+      ]
     },
     {
       "page": 6,
@@ -572,19 +481,21 @@
         },
         {
           "role": "body",
-          "chosen_size_pt": 30,
-          "total_height_in": 0.4917,
+          "chosen_size_pt": 24,
+          "total_height_in": 2.1056,
           "fits": true,
           "line_counts": [
-            1
+            3,
+            2
           ],
           "attempts": [
             {
-              "size_pt": 30,
-              "height_in": 0.4917,
+              "size_pt": 24,
+              "height_in": 2.1056,
               "fits": true,
               "line_counts": [
-                1
+                3,
+                2
               ]
             }
           ],
@@ -629,42 +540,20 @@
         },
         {
           "role": "body",
-          "chosen_size_pt": 26,
-          "total_height_in": 4.5388,
+          "chosen_size_pt": 24,
+          "total_height_in": 2.1056,
           "fits": true,
           "line_counts": [
-            4,
-            4,
+            3,
             2
           ],
           "attempts": [
             {
-              "size_pt": 30,
-              "height_in": 5.6861,
-              "fits": false,
-              "line_counts": [
-                5,
-                4,
-                2
-              ]
-            },
-            {
-              "size_pt": 28,
-              "height_in": 5.3256,
-              "fits": false,
-              "line_counts": [
-                5,
-                4,
-                2
-              ]
-            },
-            {
-              "size_pt": 26,
-              "height_in": 4.5388,
+              "size_pt": 24,
+              "height_in": 2.1056,
               "fits": true,
               "line_counts": [
-                4,
-                4,
+                3,
                 2
               ]
             }
@@ -682,11 +571,21 @@
   "fallbacks": [
     {
       "page": 1,
+      "type": "stencil_unavailable",
+      "detail": "模板中没有可识别的 cover 模具页，回退到版式新建"
+    },
+    {
+      "page": 1,
       "type": "body_placeholder_missing",
       "detail": "使用规则定位文本框替代正文占位符"
     },
     {
       "page": 2,
+      "type": "stencil_unavailable",
+      "detail": "模板中没有可识别的 content 模具页，回退到版式新建"
+    },
+    {
+      "page": 2,
       "type": "footer_placeholder_missing",
       "detail": "按规则位置添加页脚文本框"
     },
@@ -697,6 +596,11 @@
     },
     {
       "page": 3,
+      "type": "stencil_unavailable",
+      "detail": "模板中没有可识别的 content 模具页，回退到版式新建"
+    },
+    {
+      "page": 3,
       "type": "footer_placeholder_missing",
       "detail": "按规则位置添加页脚文本框"
     },
@@ -707,6 +611,11 @@
     },
     {
       "page": 4,
+      "type": "stencil_unavailable",
+      "detail": "模板中没有可识别的 content 模具页，回退到版式新建"
+    },
+    {
+      "page": 4,
       "type": "footer_placeholder_missing",
       "detail": "按规则位置添加页脚文本框"
     },
@@ -717,13 +626,8 @@
     },
     {
       "page": 5,
-      "type": "body_overflow",
-      "detail": "正文在最小字号 16.0pt 下仍超出容器；未压缩到不可读，待人工拆页"
-    },
-    {
-      "page": 5,
-      "type": "picture_insert_failed",
-      "detail": "'NoneType' object has no attribute 'ph'"
+      "type": "stencil_unavailable",
+      "detail": "模板中没有可识别的 content 模具页，回退到版式新建"
     },
     {
       "page": 5,
@@ -737,6 +641,11 @@
     },
     {
       "page": 6,
+      "type": "stencil_unavailable",
+      "detail": "模板中没有可识别的 content 模具页，回退到版式新建"
+    },
+    {
+      "page": 6,
       "type": "footer_placeholder_missing",
       "detail": "按规则位置添加页脚文本框"
     },
@@ -744,6 +653,11 @@
       "page": 6,
       "type": "page_number_placeholder_missing",
       "detail": "按规则位置添加页码文本框"
+    },
+    {
+      "page": 7,
+      "type": "stencil_unavailable",
+      "detail": "模板中没有可识别的 content 模具页，回退到版式新建"
     },
     {
       "page": 7,
@@ -760,9 +674,13 @@
     "width": 10.0,
     "height": 7.5
   },
+  "template_slides_removed": 0,
   "theme_font_policy": "未显式指定的字体/颜色保持模板主题继承；仅字号按 layout_rules 设置。",
+  "stencil_pages": [],
   "notes": [
-    "inheritance.layout_inherited=true 表示该页存在 slideLayout 关系且含占位符元素。",
-    "text_fits.attempts 记录字号阶梯逐档测量结果，可复算。"
+    "template_slides_removed 记录生成后移除的模板自带页数；移除发生在全部内容页生成之后。",
+    "stencil 字段存在表示该页由模板自带页克隆而来（套版），template_visual_preserved 表示图片/装饰形状已被真实复制。",
+    "inheritance.layout_inherited=true 表示该页存在 slideLayout 关系，且占位符或模板图形至少有一项成立。",
+    "text_fits.attempts 记录字号阶梯逐档测量结果，可复算；套版页的字号上限取模板原字号。"
   ]
 }

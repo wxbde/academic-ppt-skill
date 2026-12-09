@@ -10,7 +10,7 @@
 
 ## 二、好作品：方案怎么用
 
-作品是一个可被 Agent 加载的 Skill，本体为 `SKILL.md`，配套 9 个可执行脚本、2 份规则配置、2 份参考文档、1 份使用说明和 1 个最小示例。提交包只含文本文件；`.pptx`/`.pdf`/`.png` 均为运行时产物，不随包提交。
+作品是一个可被 Agent 加载的 Skill，本体为 `SKILL.md`，配套 13 个可执行脚本（含 `harbor_run.py` 评测入口与 `check_env.py` 依赖体检）、2 份规则配置、2 份参考文档、1 份使用说明和 1 个最小示例。提交包只含文本文件；`.pptx`/`.pdf`/`.png` 均为运行时产物，不随包提交。
 
 **调用方式**（本地一次完整流程）：
 
@@ -25,9 +25,9 @@ python scripts/run_pipeline.py \
 **关键流程**：
 
 1. `analyze_template.py` 解析母版/版式/占位符与主题字体色，输出 `template_profile.json`；
-2. `extract_paper.py` 抽取研究问题、方法、结果、限制与图表题注，每条带页码/块号/原文引用；
+2. `extract_paper.py` 抽取研究问题、方法、结果、限制与图表题注，每条带页码/块号/原文引用；先做排版稿噪声清洗（页眉/作者单位/题注/外文摘要），清洗后为空则回退并标注；
 3. `plan_deck.py` 生成页级主张、要点、图号引用、讲稿与来源，只做截断不改写事实；
-4. `chart_adapter.py` 按图号定位图源，按容器 `contain` 等比缩放并记录缩放比与留白；
+4. `chart_adapter.py` 按图号定位图源（`--figures-dir` → PDF 内嵌位图 → PDF 题注区域矢量图栅格化），跳过跨页重复 logo，同页多图按内容流坐标与题注坐标配对，按容器 `contain` 等比缩放并记录缩放比与留白；
 5. `build_pptx.py` 用模板版式建页并写入占位符，按字号阶梯处理溢出，统一施加页脚/页码；
 6. `consistency_check.py` 重新打开成品逐页检查继承关系、图号、图片哈希、越界、字号与备注；
 7. `export_render.py` 导出 PDF/PNG 并记录导出器、命令、页数与告警；
@@ -37,7 +37,15 @@ python scripts/run_pipeline.py \
 
 **适用条件**：存在指定模板且要求继承；需要可编辑与可复核产物；不补写论文中没有的数据。
 
-**异常处理**：版式缺失回退并记录；占位符缺失按安全区规则替代；文本溢出不压到不可读，而是标记待人工拆页；字体缺失降级测量并记录；图源失效生成标注占位图；导出失败保留 PPTX 并标注未验证。
+**异常处理**：版式缺失回退并记录；占位符缺失按安全区规则替代；文本溢出不压到不可读，而是标记待人工拆页；字体缺失降级测量并记录；图源失效生成标注占位图（占位图上直接写明原因）；同页多图无法可靠对应时**不硬套**，改出占位图并记录；导出失败保留 PPTX 并标注未验证。
+
+**针对真实排版稿的加固**（由一次中文期刊排版稿实测暴露的问题驱动，均已写成脚本规则与自检项）：
+- 页眉/栏目名/作者单位/通信作者行在拼段前剔除，中文文献中的成段英文不作为主张；
+- 章节标题判定加"短、无句读、关键词覆盖率 ≥55%"约束，避免「结果。若出现…」这类正文句切成假章节；中文标题用 `(?![A-Za-z])` 替代失效的 `\b`；
+- 标题按排版拆行合并，取以"研究/分析/评价/综述/Meta 分析"结尾的拼接结果；
+- 位图抽取改走 `pypdf`（不依赖 PyMuPDF），跨页重复 logo 按"同图出现在 ≥50% 页面"识别并跳过；
+- 封面题名进标题占位符、副标题进正文，新增 `cover_title_is_real`、`cover_no_title_duplicate` 两项自检；
+- 模板自带空白页在 OOXML 包层面剔除（含 notesSlide 反向引用），避免产出损坏 PPTX。
 
 ## 三、好效果：对比与证据
 
@@ -47,7 +55,7 @@ python scripts/run_pipeline.py \
 
 | 维度 | 基础 Agent 常见表现 | 本 Skill 的机器可查证据 |
 |---|---|---|
-| 模板真实套用 | 常生成空白页 + 自由文本框 | `inheritance_report.json` 的 slideLayout/master/占位符关系；`self_check` 的 `slide_layout_relation`、`placeholder_inheritance` |
+| 模板真实套用 | 常生成空白页 + 自由文本框；或把模板示例页删光、只剩白纸 | 骨架型看 slideLayout/master/占位符关系；手工排版型看 `inheritance_report.json` 的 `stencil.template_visual_preserved` 与 `stencil.pictures/non_text_shapes`；`self_check` 的 `slide_layout_relation`、`template_visual_preserved`、`placeholder_inheritance` |
 | 内容与来源对齐 | 整段粘贴、数字失配 | `evidence_map.json` 逐页 locator + quote；`verify` 的不可追溯数值清单 |
 | 图表适配 | 拉伸变形、图号错位 | `chart_manifest.json` 的 scale/letterbox/哈希；`chart_embedded_*` 检查 |
 | 批量一致性 | 只修前几页 | 逐页 `page_number`、`shapes_within_page`、`font_size_floor`、`notes_present` |
@@ -59,8 +67,15 @@ python scripts/run_pipeline.py \
 
 ## 四、GitHub 链接说明
 
-`GITHUB_URL.txt` 第一行需填写实际公开仓库链接。提交前请用未登录 GitHub 的浏览器窗口打开该链接确认可见作品。当前文件中为占位文本，提交者必须替换为真实链接，否则该项不得分。
+作品公开仓库：**https://github.com/wxbde/academic-ppt-skill**。`GITHUB_URL.txt` 第一行已填写该链接，第二行指向 `SKILL.md`。已用未登录方式（`curl` 不带令牌）验证仓库主页与 `raw` 文件均返回 200，评审无需登录即可打开。
 
 ## 五、提交包与运行时产物边界
 
-提交包只含文本文件（当前 38 个，远低于 50 文件 / 2MB 限制），不含任何 `.pptx`/`.pdf`/`.png` 二进制。可编辑演示文件、PDF/PNG 预览与逐页证据是**运行时产物**，按 Harbor 约定写入 `/app/output/`，不随 Skill 包提交，也不作为预制答案。
+提交包只含文本文件（当前 37 个，远低于 50 文件 / 2MB 限制），不含任何 `.pptx`/`.pdf`/`.png`/`.log` 二进制或运行产物。可编辑演示文件、PDF/PNG 预览与逐页证据是**运行时产物**，按 Harbor 约定写入 `/app/output/`，不随 Skill 包提交，也不作为预制答案。
+
+## 六、可靠体验与异常处理的具体设计
+
+- **触发**：`SKILL.md` 的 `name`/`description` 明确「论文转 PPT / 模板套用 / 图表适配 / 导出渲染」触发场景；评测入口 `harbor_run.py` 优先一次跑完全流程。
+- **运行稳定**：论文路径、模板路径、图目录支持绝对路径与相对路径多种基准；探测不到时触发输入目录递归扫描；`case_probe.json` 记录所有候选供人工/ Agent 修正。`output_contract` 字段即使名称未知，也按语义与扩展名推断填入真实产物路径，避免契约字段留空。
+- **渲染兜底**：脚本按 LibreOffice → PowerPoint COM 探测；Linux 沙箱两者皆无时，`SKILL.md` 指引 Agent 用平台预装的 office-renderer / pdf-render-tool 补齐真实 PDF/PNG，并逐项核对页数；确实不可用则标注 `partial`，绝不伪造渲染证据。
+- **异常可定位**：每一步的耗时、命令、返回码、回退项写入 `version_log.json` 与 `run.log`；`deviation_report.md` 汇总所有不确定性与导出告警。

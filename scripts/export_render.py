@@ -37,7 +37,12 @@ from pptx import Presentation  # noqa: E402
 
 
 def _find_libreoffice() -> Optional[str]:
-    for name in ("soffice", "libreoffice"):
+    # 覆盖常见命令名与容器化 renderer 别名；平台资源清单里的 office-renderer
+    # 可能以 soffice 兼容命令暴露，也可能有独立 CLI，这里都尝试探测。
+    for name in (
+        "soffice", "libreoffice", "soffice.bin",
+        "office-renderer", "office_renderer", "unoconv",
+    ):
         found = shutil.which(name)
         if found:
             return found
@@ -45,6 +50,7 @@ def _find_libreoffice() -> Optional[str]:
         "C:/Program Files/LibreOffice/program/soffice.exe",
         "C:/Program Files (x86)/LibreOffice/program/soffice.exe",
         "/usr/bin/soffice",
+        "/usr/lib/libreoffice/program/soffice",
         "/opt/libreoffice/program/soffice",
     ):
         if Path(candidate).exists():

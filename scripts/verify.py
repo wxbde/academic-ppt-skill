@@ -88,7 +88,9 @@ def verify(
 
     for idx, page in enumerate(pages):
         text = _slide_text(slides[idx]) if idx < len(slides) else ""
-        bad_nums = _untraceable_numbers(page)
+        # 封面标题中的年份（如论文题名里的 2010—2024）不是实验结果数值，
+        # 不纳入"不可追溯数值"检查，避免误报。
+        bad_nums = [] if page.get("page_type") == "cover" else _untraceable_numbers(page)
         if bad_nums:
             untraceable_total.append({"page": page.get("page_no"), "numbers": bad_nums})
         for s in page.get("sources", []):

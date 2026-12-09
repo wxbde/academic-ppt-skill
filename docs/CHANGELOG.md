@@ -1,0 +1,50 @@
+# 变更记录
+
+## 1.1.0 — 2026-12-10（最终版）
+
+本版只改脚本与文档，不改任何成品 PPT；全部改动可用 `local-test/` 下的四类样本复跑验证。
+
+### 修复：页面上出现半截句
+
+真实期刊 PDF 的文本块会在栏/页边界切断句子，抽取阶段此前直接按块成段，导致页面上出现 `力障碍型（ADHD-I）患病率为3.2%`、`则各研究间…，I`、`2 ≥50%，则…` 这类读不通的句子。
+
+- `extract_paper._can_stitch` / `_append_paragraph`：上一段无句末标点且以汉字结尾、下一段以汉字开头时拼回整句（`…，注意` + `力障碍型…` → `…，注意力障碍型…`）；上一段以 `I/χ/R` 结尾、下一段以 `2<` 开头时拼回并修复上标。含 `AND/OR/Mesh/#n` 的检索式行不拼，避免把检索策略粘成一大段。
+- `extract_paper.strip_leading_fragments`：新增剥离句首续接词（`则/而/并且/故/亦/仍/以及/而且`）与 `软件中，` 这类工具短语。单字 `并/且/及` 刻意不剥——`并发`、`及时` 都是词首，剥了就成残词。
+- `common.is_fragment` + `plan_deck._drop_fragments`：拼不回的残片整条丢弃，记入 `deck_plan.quality.fragments_dropped`（含前 6 条样例），不再让半句话上页。
+- `common.trim_dangling` / `_cut_leadin_tail`：清句尾 `，注意`、`,` 孤立上标，以及 `…合并效应量。Meta 分析结果显示` 这类只剩引子的尾巴。
+
+### 修复：页面上出现孤立的标点行
+
+- `build_pptx._write_paragraphs`：写入前 `rstrip("。…")`。行宽临界时 `。` 与 `…` 会被挤成单独一行（`…（P<0.05）` 换行后只剩 `。`）。
+
+### 修复：中文避头尾失效
+
+- `build_pptx._set_east_asian_font`：run 增加 `lang="zh-CN"` / `altLang="en-US"`。不标语言时 PowerPoint 按拉丁规则断行，会出现以 `（` 结尾、以 `、` 或 `）` 开头的行；标了才套用中文行首/行尾禁则。`U+2060` 只能粘数值串，不承担避头尾。
+
+### 修复：表头/角标被当成主张
+
+- `extract_paper.CITATION_HEAD_RE`：`［4，10-29］，共有样本147 442 例…` 这类参考文献角标开头的句子判噪声。
+- `extract_paper._is_noise_sentence`：统计量名堆叠且无句读的表头行（`2 值（%） P 值 t 值 P 值`）判噪声。
+- 相邻括号之间的空格（`…频率高） （OR=1.621）`）在 `normalize_inline_spaces` 中清掉。
+
+### 改进：图页不再复读同一句证据
+
+- `plan_deck.py` 维护 `used_evidence`，后续图页优先选未讲过的句子；结果句讲完时该页只复用一条，而不是两页挂同一段。
+
+### 版本与一致性
+
+- `run_pipeline.PIPELINE_VERSION = 1.1.0`；`version_log.json` 记录新版本号。
+- `consistency_check._strip_joiners` 同时剔除 `U+2060` 与 `U+00A0`，文本比对不受排版字符影响。
+
+### 验证结果
+
+| 样本 | 结果 |
+|---|---|
+| 真实论文 + 手工排版模板（9 页） | 自检 109/109，verify `pass`，PDF 9 页，无删条 |
+| `examples/minimal_example`（7 页） | 自检 76/76，verify `pass` |
+| 扫描版 PDF | `needs_review` + 「请先 OCR」 |
+| 纯图片模板（8 页） | 自检 96/96，8 页全部套版 |
+
+## 1.0.0
+
+首个完整版本：模板套版（stencil）、逐页证据映射、字号阶梯与溢出策略、图表 contain 适配与图注、导出渲染与偏差报告。

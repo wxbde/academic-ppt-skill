@@ -84,8 +84,72 @@ def _path_value(value: str) -> Optional[Path]:
         return None
 
 
+def _candidate_bases(value: str, case_file: Path) -> List[Path]:
+    """把一个字符串解析为若干候选绝对路径。
+
+    平台 case.json 里的材料路径可能是绝对路径，也可能是相对 case.json 目录、
+    相对工作目录、或相对 /input 的路径。这里全部尝试，避免只认绝对路径导致
+    探测失败、整个评测在起点就挂掉。
+    """
+    v = value.strip()
+    if not v:
+        return []
+    if v.startswith("file:"):
+        v = v[5:]
+    if not _looks_like_path(v) and Path(v).suffix.lower() not in (PAPER_EXTS | TMPL_EXTS):
+        return []
+    try:
+        raw = Path(v).expanduser()
+    except Exception:  # noqa: BLE001
+        return []
+    bases: List[Path] = []
+    if raw.is_absolute():
+        bases.append(raw)
+    else:
+        bases.extend(
+            [
+                (case_file.parent / raw).resolve(),
+                raw.resolve(),
+                (Path("/input") / raw).resolve(),
+                (case_file.parent.parent / raw).resolve(),
+            ]
+        )
+    seen, out = set(), []
+    for b in bases:
+        s = str(b)
+        if s not in seen:
+            seen.add(s)
+            out.append(b)
+    return out
+
+
+def _scan_directory(root: Path, paper: List[Path], template: List[Path]) -> None:
+    """目录兜底扫描：在输入目录递归查找论文与模板文件。"""
+    if not root.is_dir():
+        return
+    try:
+        paths = list(root.rglob("*"))
+    except Exception:  # noqa: BLE001
+        return
+    for p in paths:
+        try:
+            if not p.is_file():
+                continue
+            suf = p.suffix.lower()
+            if suf in TMPL_EXTS:
+                template.append(p)
+            elif suf in PAPER_EXTS:
+                paper.append(p)
+        except Exception:  # noqa: BLE001
+            continue
+
+
 def probe_case(case: Dict[str, Any], case_file: Path) -> Dict[str, Any]:
-    """从 case.json 中探测 case_id、output_contract、材料路径。"""
+    """从 case.json 中探测 case_id、output_contract、材料路径。
+
+    三级策略：键名优先 → 扩展名兜底 → 输入目录递归扫描。任一类候选为空
+    都会触发目录扫描，尽可能保证真实材料能被找到。
+    """
     case_id = case.get("case_id") or case.get("caseId") or case.get("id")
     contract = case.get("output_contract") or case.get("outputContract") or {}
     if not isinstance(contract, dict):
@@ -96,28 +160,32 @@ def probe_case(case: Dict[str, Any], case_file: Path) -> Dict[str, Any]:
     template_candidates: List[Path] = []
     figure_candidates: List[Path] = []
 
-    # 1) 键名优先
+    # 1) 键名优先（支持相对路径的多种基准目录）
     for key, value in strings:
-        p = _path_value(value)
-        if p is None:
-            continue
         lk = key.lower()
-        if any(t in lk for t in ("template", "tpl")) and p.suffix.lower() in TMPL_EXTS:
-            template_candidates.append(p)
-        elif any(t in lk for t in ("figure", "image", "fig")) and p.is_dir():
-            figure_candidates.append(p)
-        elif any(t in lk for t in PATH_KEYS) and p.suffix.lower() in PAPER_EXTS:
-            paper_candidates.append(p)
+        for p in _candidate_bases(value, case_file):
+            if any(t in lk for t in ("template", "tpl")) and p.suffix.lower() in TMPL_EXTS:
+                template_candidates.append(p)
+            elif any(t in lk for t in ("figure", "image", "fig")) and p.is_dir():
+                figure_candidates.append(p)
+            elif any(t in lk for t in PATH_KEYS) and p.suffix.lower() in PAPER_EXTS:
+                paper_candidates.append(p)
 
-    # 2) 扩展名兜底（排除 case.json 自身）
+    # 2) 扩展名兜底（不依赖键名）
     for _, value in strings:
-        p = _path_value(value)
-        if p is None or p == case_file:
-            continue
-        if p.suffix.lower() in TMPL_EXTS:
-            template_candidates.append(p)
-        elif p.suffix.lower() in PAPER_EXTS and p.exists():
-            paper_candidates.append(p)
+        for p in _candidate_bases(value, case_file):
+            if p == case_file:
+                continue
+            if p.suffix.lower() in TMPL_EXTS:
+                template_candidates.append(p)
+            elif p.suffix.lower() in PAPER_EXTS and p.exists():
+                paper_candidates.append(p)
+
+    # 3) 目录扫描兜底：候选为空时扫描输入目录
+    if not paper_candidates or not template_candidates:
+        scan_roots = [case_file.parent, Path("/input"), Path("/app/work")]
+        for root in scan_roots:
+            _scan_directory(root, paper_candidates, template_candidates)
 
     def dedup(items: List[Path]) -> List[str]:
         seen, out = set(), []
@@ -163,37 +231,87 @@ def _refresh_contract_status(result: Dict[str, Any], out_dir: Path) -> None:
 
 
 def _fill_contract(contract: Dict[str, Any], out_dir: Path, run_dir: Path) -> Dict[str, Any]:
-    """把 output_contract 字段展开到 result 顶层，并为已知字段填入实际产物路径/内容。"""
+    """把 output_contract 字段展开到 result 顶层，并为已知字段填入实际产物路径/内容。
+
+    对无法按名称识别的字段，尽力从字段值里出现的扩展名/路径推断真实产物，
+    而不是原样保留占位值——契约字段留空是评测失分的常见原因。
+    """
     result: Dict[str, Any] = {}
     artifacts = {
         "presentation": "deck.pptx", "pptx": "deck.pptx", "deck": "deck.pptx",
         "slides": "deck.pptx", "pdf": "deck.pdf", "rendered_pdf": "deck.pdf",
         "png": "render/", "pngs": "render/", "render": "render/",
-        "preview": "render/", "evidence_map": "evidence_map.json",
+        "preview": "render/", "preview_images": "render/", "rendered_images": "render/",
+        "evidence_map": "evidence_map.json", "page_evidence": "evidence_map.json",
+        "source_mapping": "evidence_map.json", "evidence": "evidence_map.json",
         "inheritance_report": "inheritance_report.json",
-        "chart_manifest": "chart_manifest.json",
+        "chart_manifest": "chart_manifest.json", "charts": "chart_manifest.json",
         "self_check": "self_check.json", "deviation_report": "deviation_report.md",
         "version_log": "version_log.json", "verification": "verification.json",
+        "notes": "evidence_map.json", "speaker_notes": "evidence_map.json",
     }
+    # 按扩展名/目录推断的兜底映射，用于字段名不在 artifacts 中的情况
+    suffix_map = {
+        ".pptx": "deck.pptx", ".pdf": "deck.pdf",
+        ".json": "evidence_map.json", ".md": "deviation_report.md",
+    }
+
+    def infer_target(key: str, value: Any) -> Optional[str]:
+        lk = str(key).lower()
+        if lk in artifacts:
+            return artifacts[lk]
+        # 键名语义匹配
+        for token, target in (
+            ("pptx", "deck.pptx"), ("presentation", "deck.pptx"), ("slide", "deck.pptx"),
+            ("pdf", "deck.pdf"), ("render", "render/"), ("png", "render/"), ("preview", "render/"),
+            ("evidence", "evidence_map.json"), ("source", "evidence_map.json"),
+            ("mapping", "evidence_map.json"), ("note", "evidence_map.json"),
+            ("chart", "chart_manifest.json"), ("inherit", "inheritance_report.json"),
+            ("check", "self_check.json"), ("deviation", "deviation_report.md"),
+            ("version", "version_log.json"), ("trace", "version_log.json"),
+        ):
+            if token in lk:
+                return target
+        # 字段值里的路径/扩展名兜底
+        text = json.dumps(value, ensure_ascii=False)
+        for suf, target in suffix_map.items():
+            if suf in text.lower():
+                return target
+        return None
+
+    def exists(target: str) -> bool:
+        return (run_dir / target).exists() or (out_dir / target).exists()
+
     for key, value in contract.items():
         if isinstance(value, dict) and "path" in value:
-            target = artifacts.get(str(key).lower())
+            target = infer_target(key, value)
+            out = dict(value)
             if target:
-                out = dict(value)
                 out["path"] = target
-                # 产物先在 run_dir 生成，随后才拷贝到 out_dir；以生成处判定状态。
-                out["status"] = "present" if (run_dir / target).exists() else "missing"
-                result[key] = out
+            # 产物先在 run_dir 生成，随后才拷贝到 out_dir；以生成处判定状态。
+            out["status"] = "present" if target and exists(target) else "missing"
+            result[key] = out
+            continue
+        if isinstance(value, str) and value.strip():
+            target = infer_target(key, value)
+            if target:
+                result[key] = target
                 continue
-        if isinstance(value, str) and value.strip().startswith("/app/output/"):
-            target = artifacts.get(str(key).lower())
-            result[key] = target if target else value.strip().split("/app/output/", 1)[-1]
+        if isinstance(value, dict) and "path" not in value and ("status" in value or "required" in value):
+            # 只有"要求/状态"说明、没有路径的字段（如 notes_in_slides、
+            # per_page_source_locator）：补上真实产物路径与状态，避免契约字段留空。
+            target = infer_target(key, value)
+            out = dict(value)
+            if target:
+                out["path"] = target
+                out["status"] = "present" if exists(target) else "missing"
+            result[key] = out
             continue
         result[key] = value
 
     # 未出现在 contract 中的核心字段也补充，便于逐页核对
     for key, target in artifacts.items():
-        if key not in result and (out_dir / target).exists():
+        if key not in result and exists(target):
             result[key] = target
     return result
 

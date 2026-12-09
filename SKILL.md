@@ -1,6 +1,6 @@
 ---
-name: academic-ppt-template-adapter
-description: 将指定科研论文/研究材料套入指定 PPTX 模板，生成可编辑演示文件、逐页证据映射、讲稿备注、PDF/PNG 导出件与可复跑记录。用于学术汇报制作、论文转 PPT、模板套用、版式约束、图表适配与导出渲染一致性检查场景。输入为论文材料与模板文件，输出为结构化运行目录。
+name: academic-ppt-adapter
+description: 学术 PPT 模板与格式适配：将指定科研论文/研究材料套入指定 PPTX 模板，生成可编辑演示文件、逐页证据映射、讲稿备注、PDF/PNG 导出件与可复跑记录。用于学术汇报制作、论文转 PPT、模板套用、版式与格式约束、图表适配与导出渲染一致性检查场景。输入为论文材料与模板文件，输出为结构化运行目录。
 ---
 
 # 学术 PPT 模板与格式适配 Skill
@@ -9,7 +9,27 @@ description: 将指定科研论文/研究材料套入指定 PPTX 模板，生成
 
 把「论文 + 模板」转成**可被他人复核**的学术汇报册。本 Skill 聚焦一个明确问题：现有 Agent 常把论文整段塞进默认模板，导致母版/版式未真正继承、文本溢出靠压字号硬塞、图表拉伸变形、图号与正文错位、只修前几页、导出后字体或图片丢失。解决方式为：以占位符真实继承为骨架，以逐页证据映射为内容约束，以规则化字号/间距阶梯为版式约束，以导出件与版本日志为交付闭环。
 
-判定做对的三件事：指定模板是否被真实套用（母版/版式/占位符继承关系可查）；页内内容与源论文和图表是否对得上；整册版式与导出结果能否被他人按记录复跑并逐页核对。
+判定做对的三件事：指定模板是否被真实套用（母版/版式继承关系可查，且模板自带的校徽、色块、装饰线等视觉元素在成品页内**真实存在**）；页内内容与源论文和图表是否对得上；整册版式与导出结果能否被他人按记录复跑并逐页核对。
+
+### 模板分两类，套法不同（关键）
+
+- **骨架型**：颜色、字体、背景、装饰都在母版/版式上。删掉模板示例页、按版式新建即可。
+- **手工排版型**：设计画在具体页面上（校徽、吉祥物、色块、装饰线、校训文字），母版只有空占位符、版式内 0 张图片。**整包删页会让成品退化成白纸**——此时必须套版：克隆模板自带页的形状树，只替换文字。
+
+`inheritance_report.json` 中 `stencil` 字段标记套版页；`stencil.template_visual_preserved=false` 即代表模板外观没进成品，属交付失败，不得以「生成成功」上报。
+
+**含图页同样套版**：不能因为「这页有图」就退回版式新建——那会让图表页变成白底，与前后页明显割裂。做法是把模板正文框按 `44% : 56%` 切成"文字列 + 图区"，改实际框宽后再写文字，图放右侧图区并按 `contain` 等比缩放，图下方补一行图注（`图N + 原题名 + 原文第 N 页`）。图注位置夹在「图区下方 ~ 页脚上边界」之间，模板正文框本身贴近页底时也不会写出页面。
+
+**认不出模具页时兜底**：分类靠页内文案标记，纯图片/纯装饰模板可能一页都认不出。此时按「首页当封面、文字形状最多的一页当正文」兜底，避免整套退化成白纸。
+
+### 针对真实排版稿的四条硬规则
+
+真实中文期刊 PDF 不是干净的 Markdown：页眉、作者单位、图表题注、英文摘要会和正文粘成一片；文本块还会在栏/页边界把句子切断。本 Skill 对此有四条硬规则，均由脚本强制执行、并在产物中留下证据：
+
+1. **噪声必剔、但不清空材料**：行级剔除页眉/栏目名/作者行/单位行/题注行，句级剔除题注句、编号小标题、检索式、中文文献中的成段英文；某字段清洗后为空则自动回退并标注 `preprocessing.noise_fallback_fields`——宁可漏删，不可把正文删空。
+2. **图表要真抽、不许张冠李戴**：位图抽取走 `pypdf`（不依赖 PyMuPDF），跨页重复的期刊 logo 自动跳过；同页多图时用内容流坐标 + 题注坐标按"图在题注上方"配对。流程图/线框图等**矢量图**在装了 PyMuPDF 时按题注区域栅格化（题注按行定位、须有成形图形、裁后做墨迹检测），装不上或无把握就出**写明原因的占位图**，绝不用顺序硬套或伪造图形。
+3. **封面就是真题名**：题名进标题占位符、副标题进正文，正文不重复题名；`cover_title_is_real` 与 `cover_no_title_duplicate` 两项自检兜住回归。
+4. **句子必须整**：跨块切断的句子先拼回，被上标拆散的统计符号（`I²`、`χ²`）先修回，剥不掉的残片整条丢弃并记入 `deck_plan.quality.fragments_dropped`。判据只取高置信信号（句首「则/而/并且」、句首「2<」「2≥」、句尾孤立「I」、「［4，10-29］」角标开头），不靠猜测——漏判只影响可读性，误判会丢真实证据。
 
 ## 适用条件与不适用条件
 
@@ -19,6 +39,7 @@ description: 将指定科研论文/研究材料套入指定 PPTX 模板，生成
 - 需要图号与正文引用一致、图表等比适配、备注讲稿、PDF/PNG 导出与偏差记录。
 
 不适用：
+- 扫描版/图片版 PDF（文本层几乎为空）——本 Skill 不含 OCR。这类输入会被判定为 `scanned_pdf_likely` 并把流程状态标成 `needs_review`（附"请先 OCR"的明确提示），**不会**产出一份看似完整的空壳；
 - 无模板且明确要求「自由设计视觉风格」——本 Skill 的输出以继承模板为前提；
 - 要求虚构数据或补写论文中没有的实验结果——本 Skill 只做截断与保守表述；
 - 提交物本身要求二进制文件打包——本 Skill 的提交包只含文本；运行产物在运行时生成。
@@ -39,7 +60,7 @@ python /skills/weekly-skill/scripts/harbor_run.py \
   --case-json /input/case.json --out-dir /app/output
 ```
 
-若自动探测失败（`case.json` 字段结构不同），脚本会写出 `/app/output/case_probe.json` 列出探测到的候选路径，且 `result.json.status=failed`。此时按 `case.json` 的实际字段手动指定：
+脚本每次运行都会写出 `/app/output/case_probe.json`，记录从 `case.json` 探测到的论文/模板/图目录候选与 `output_contract`，便于复核"用了哪份材料"。若自动探测失败（`case.json` 字段结构不同），`result.json.status` 记为 `failed`，此时按 `case.json` 的实际字段手动指定：
 
 ```bash
 python /skills/weekly-skill/scripts/harbor_run.py \
@@ -59,6 +80,17 @@ python /skills/weekly-skill/scripts/harbor_run.py \
 
 可编辑 PPTX、PDF、逐页 PNG 与全部 JSON 证据会由 `harbor_run.py` 复制到 `/app/output/`。**提交包本身只含文本；不要把运行产物写回 Skill 目录。**
 
+### 导出渲染兜底（重要：Linux 沙箱通常没有 LibreOffice / PowerPoint）
+
+脚本导出器按 LibreOffice → PowerPoint COM 顺序探测；若两者都不可用，`export_report.json` 的 `status` 会是 `failed`，此时**不要因此判定整册失败，也不要用 Pillow 自行拼图冒充渲染**。评测环境预装了渲染工具，按下面顺序补齐真实预览：
+
+1. 用平台提供的 **office-renderer** 工具（或命令行 `soffice --headless --convert-to pdf`）把 `/app/output/deck.pptx` 导出为 `/app/output/deck.pdf`；
+2. 用 **pdf-render-tool**、PyMuPDF（`fitz`）或 `pdftoppm -png -r 120` 把 PDF 逐页转成 `/app/output/render/slide-01.png`、`slide-02.png` …；
+3. 核对 PDF 页数 == PPTX 页数、PNG 数 == 页数；把实际使用的导出器/命令/页数写回 `export_report.json` 与 `result.json.uncertainty`；
+4. 若渲染工具确实不可用，保留 PPTX 与明确说明，把 `result.json.status` 记为 `partial`，绝不伪造 PDF/PNG 或声称渲染一致。
+
+无论走哪条路径，`result.json` 的 `output_contract` 每个字段都必须有真实值或明确的缺失说明，不能留空占位。
+
 执行预算：64 模型请求、900 秒、每次响应 16384 tokens。优先一次调用 `harbor_run.py` 完成全流程；失败时按 `result.json` 提示修正参数后重跑，不重复生成整册。三个案例、每个条件三次重复；真实服务故障单独暂停，不得编造分数或科学数据。
 
 ## 环境与依赖准备
@@ -66,7 +98,7 @@ python /skills/weekly-skill/scripts/harbor_run.py \
 **评测环境第一步必须先安装依赖**：`python -m pip install -r /skills/weekly-skill/requirements.txt`（至少 `python -m pip install python-pptx Pillow`）。缺少依赖时脚本会明确报错，此时先安装再运行，不要跳过。
 
 1. 检查 Python 3.10+，执行 `python -m pip install python-pptx Pillow`。
-2. 导出器二选一：安装 LibreOffice（`soffice`），或在 Windows 上确认 PowerPoint COM 可用。两者皆无时显式传入 `--skip-export`，并在报告中标注导出一致性未验证。
+2. 导出器二选一：安装 LibreOffice（`soffice`），或在 Windows 上确认 PowerPoint COM 可用。两者皆无时**先按上文「导出渲染兜底」用平台渲染工具补齐真实 PDF/PNG**；确实无法渲染时才传 `--skip-export` 并在报告中标注导出一致性未验证。
 3. PDF 文本抽取后端任一：pypdf（`python -m pip install pypdf`，体积最小）、PyMuPDF、pdfplumber，或 poppler 的 `pdftotext`。
 4. 不需要联网；不依赖任何作者个人路径。
 5. 可先执行 `python scripts/check_env.py` 做依赖体检，输出 `minimum_ok` / `pdf_text_backend` / `exporter` 三项状态。
@@ -122,19 +154,20 @@ python scripts/verify.py --deck-plan <dir>/deck_plan.json --pptx <dir>/deck.pptx
 
 ## 关键方法与不可退让的规则
 
-1. **真实继承**：通过 `Presentation(template).slides.add_slide(layout)` 建页，优先写入占位符。`inheritance_report.json` 中每页必须记录 slideLayout 关系与目标 part；`self_check.json` 的 `slide_layout_relation` 与 `placeholder_inheritance` 不得失败。禁止用空白页+自由文本框冒充模板套用。
-2. **证据优先**：每页 claim 与 bullet 都来自 `paper_profile` 的原文句子，只做截断（`transform=truncate_only`），保留 `locator.page` / `locator.block` / `quote`。不得补写论文没有的数字。不可追溯数值会由 `verify.py` 标红。
-3. **字号阶梯**：正文与标题字号从 `config/layout_rules.json` 的字号阶梯中取最大可行值，正文不低于 `min_font_pt`（默认 16），标题不低于 `title_min_font_pt`（默认 22）。测量用 Pillow 实测字体文件，逐档结果写入 `text_fits.attempts`。溢出时按「阶梯内缩小 → 删减次要条目 → 拆页 → 标记未解决」处理，**绝不把字号压到不可读**。
-4. **图表适配**：图号统一取论文题注编号，正文引用由 `deck_plan.figure_refs` 生成。图片按容器 `contain` 等比缩放，记录 scale 与 letterbox；哈希必须与 PPTX 媒体中的哈希一致。缺图时生成明确标注的占位图并写入偏差，绝不静默丢图或拉伸变形。
-5. **批量一致性**：页脚、页码、标题位置、留白与字号层级由规则统一施加到**整册每一页**；`consistency_check.py` 逐页检查页码文本、形状越界、字号下限与备注非空。
-6. **字体颜色**：默认继承模板主题字体与主题色，仅在规则显式要求时设置字号与东亚字体；`config/font_pairs.json` 提供中英搭配与测量字体回退，字体文件缺失时记录为测量降级，不得据此改动正文。
-7. **导出渲染**：优先 LibreOffice，回退 PowerPoint COM；记录导出器、命令、PDF 页数、PNG 数与告警。PDF 页数必须等于 PPTX 页数；不一致时状态置为 `page_count_mismatch` 并进入偏差报告。字体替换报告取不到时明确写「导出器未报告」，不得声称一致。
+1. **真实继承与真实套版**：骨架型模板通过 `Presentation(template).slides.add_slide(layout)` 建页并优先写占位符；手工排版型模板必须走 `stencil.py` 克隆模具页（复制形状树 + 重绑 `r:embed`/`r:id`），只替换文字、保留全部装饰。`inheritance_report.json` 每页必须记录 slideLayout 关系与目标 part，套版页另记 `stencil`；`self_check.json` 的 `slide_layout_relation`、`template_visual_preserved`（或非套版页的 `placeholder_inheritance`）不得失败。禁止用空白页+自由文本框冒充模板套用。
+2. **文本必须按容器换行，且按中文禁则断行**：写文本前强制 `word_wrap=True`，否则模板文本框的"不自动换行"会让文字横向溢出、与下方元素叠字；字号上限取模板原设计字号，不得擅自放大。每个 run 还要标 `lang="zh-CN"`（见 `_set_east_asian_font`）：不标语言时 PowerPoint 按拉丁规则断行，会出现以「（」结尾、以「、」或「）」开头的行（中文避头尾失效），标了才套用中文行首/行尾禁则。句末句号与省略号在写入前剥掉——它们最容易被挤成单独一行（「…（P<0.05）」换行后只剩「。」）。
+3. **证据优先，但不上半截句**：每页 claim 与 bullet 都来自 `paper_profile` 的原文句子，只做截断（`transform=truncate_only`），保留 `locator.page` / `locator.block` / `quote`。不得补写论文没有的数字。不可追溯数值会由 `verify.py` 标红。真实 PDF 的文本块会在栏/页边界切断句子，因此抽取阶段必须做**跨块拼接**：上一块没有句末标点、下一块以汉字开头（「…，注意」+「力障碍型…」）就拼回整句；上一块以 I/χ/R 结尾、下一块以「2<」开头（上标 ² 丢失）也拼回并修正为 I²/χ²。拼不回的续句（以「则」「而」「软件中，」开头）剥掉续接词后使用；剥不动、或句尾只剩「，注意」「结果显示」这类残片，就整条丢弃并记入 `deck_plan.quality.fragments_dropped`——宁可少一条要点，也不让页面出现读不通的半句话。参考文献角标开头（「［4，10-29］，共有样本…」）与表头行（「2 值（%） P 值 t 值 P 值」）同样不得当主张。
+4. **字号阶梯**：正文与标题字号从 `config/layout_rules.json` 的字号阶梯中取最大可行值，正文不低于 `min_font_pt`（默认 16），标题不低于 `title_min_font_pt`（默认 22）。测量用 Pillow 实测字体文件，逐档结果写入 `text_fits.attempts`。溢出时按「阶梯内缩小 → **压缩要点** → 删减条目 → 拆页 → 标记未解决」处理，**绝不把字号压到不可读**。压缩优先于删除：先把超长要点截到首个分句（完整表述仍在该页备注里），只有压完仍放不下才删，删了什么写入 `body_items_dropped`。字号另有上限 `body_max_font_pt`（默认 24）、图页再压到 `figure_page_max_font_pt`（默认 20）——窄栏里选到 28pt 会把 `95%CI=5.1%~7.2%` 这类串挤成三行。测量前先把可用高度收紧到页脚上边界以上（`_clamp_box_height` + `_footer_band_top`）：图表页等窄栏版式的占位符常延伸到页底，只按占位符自身高度测量，文字会压到页脚并写出页面。被删减的要点写入 `body_items_dropped`，含被删文案片段。
+5. **图表适配**：图号统一取论文题注编号，正文引用由 `deck_plan.figure_refs` 生成。图片按容器 `contain` 等比缩放，记录 scale 与 letterbox；哈希必须能在**该页挂着的图片**里找到（只查包内 media 会误判：占位符插图失败时媒体已入包、页上却没有图）。占位符插图失败要降级为按占位符几何直接插图，并删除残留的空图片框。套版图页另加图注（编号、原题名、原文页码），使图可被逐页核对。缺图时生成明确标注的占位图并写入偏差，绝不静默丢图或拉伸变形。图页之间**证据去重**：前面图页已当主张或要点讲过的原句，后面的图页不再复读；结果句讲完时宁可少一条要点，也不要三张图页挂同一句话。
+6. **批量一致性**：页脚、页码、标题位置、留白与字号层级由规则统一施加到**整册每一页**；`consistency_check.py` 逐页检查页码文本、形状越界、字号下限与备注非空。
+7. **字体颜色**：默认继承模板主题字体与主题色，仅在规则显式要求时设置字号与东亚字体；`config/font_pairs.json` 提供中英搭配与测量字体回退，字体文件缺失时记录为测量降级，不得据此改动正文。
+8. **导出渲染**：优先 LibreOffice，回退 PowerPoint COM；记录导出器、命令、PDF 页数、PNG 数与告警。PDF 页数必须等于 PPTX 页数；不一致时状态置为 `page_count_mismatch` 并进入偏差报告。字体替换报告取不到时明确写「导出器未报告」，不得声称一致。
 
 ## 异常处理
 
 - 模板缺版式：回退到 `slide_layouts[0]`，写入 `fallbacks.type=layout_missing`；
 - 占位符缺失：按安全区规则添加文本框，写入 `*_placeholder_missing`；
-- 标题/正文仍溢出：保留最小字号原样，写入 `title_overflow` / `body_overflow`，不硬塞；
+- 标题/正文仍溢出：先删减末尾次要要点（`body_items_dropped`，写明删了什么）；只剩主张仍放不下时保留最小字号原样，写入 `title_overflow` / `body_overflow`，不硬塞；
 - 字体文件缺失：测量退化为字符数估算，写入 `measurement_font_missing`；
 - 图表源文件失效：生成标注占位图，写入 `chart_placeholder_generated`；
 - 导出失败或导出器缺失：保留 PPTX，写入 `export_report.warnings`，状态标注 skipped/failed；
@@ -146,14 +179,17 @@ python scripts/verify.py --deck-plan <dir>/deck_plan.json --pptx <dir>/deck.pptx
 - `version_log.json` 存在且 `status` 为 `completed` 或 `completed_with_review`；
 - `deck.pptx` 可打开、可编辑，页数等于 `deck_plan.page_count`；
 - `inheritance_report.json` 中所有页 `layout_inherited=true`；
-- `self_check.json` 无 `slide_layout_relation` / `placeholder_inheritance` / `chart_embedded_*` 失败；
+- `self_check.json` 无 `slide_layout_relation` / `template_visual_preserved` / `stencil_text_replaced` / `placeholder_inheritance` / `chart_embedded_*` / `no_empty_picture_placeholder` 失败；
+- 套版页 `stencil.pictures` 与 `non_text_shapes` 之和大于 0（模板视觉确实进了成品）；
 - `evidence_map.json` 每页至少有一条带页码与块号的来源；
+- 逐页读过 `render/slide-*.png`：页面上没有半截句（「则各研究间…，I」「2 ≥50%」「力障碍型」）、没有只剩标点的一行、没有以「（」结尾或以「、」开头的行；`deck_plan.quality.fragments_dropped` 已说明被丢弃的残片；
+- 图页之间没有重复同一句要点；
 - `deviation_report.md` 已列出所有回退、不确定性与导出告警；
 - 若未跳过导出，`deck.pdf` 页数等于 PPTX 页数，`render/` 中有逐页 PNG。
 
 ## 资源索引
 
-- `scripts/`：全部可执行脚本（本地总入口 `run_pipeline.py`，评测运行时总入口 `harbor_run.py`）；
+- `scripts/`：全部可执行脚本（本地总入口 `run_pipeline.py`，评测运行时总入口 `harbor_run.py`）；`stencil.py` 是模板页克隆（套版）模块；
 - `config/layout_rules.json`：字号阶梯、安全区、页脚页码、页型映射；
 - `config/font_pairs.json`：中英文字体对与测量字体文件；
 - `references/methods.md`：方法细节、检查项定义与判定阈值；

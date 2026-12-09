@@ -30,7 +30,7 @@ from common import RunLogger, read_json, sha256_file, utc_now, write_json  # noq
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
-PIPELINE_VERSION = "1.0.0"
+PIPELINE_VERSION = "1.1.0"
 
 
 def _run_step(logger: RunLogger, name: str, script: str, extra: List[str], version_log: Dict[str, Any]) -> int:
@@ -219,7 +219,14 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
             logger.warn("verify 返回非零，请检查偏差报告")
 
         verification = read_json(out_dir / "verification.json", {})
-        version_log["status"] = "completed" if verification.get("overall") == "pass" else "completed_with_review"
+        paper_profile = read_json(out_dir / "paper_profile.json", {})
+        if (paper_profile.get("preprocessing") or {}).get("scanned_pdf_likely"):
+            # 扫描版 PDF 没有文本层：产物必然是空壳，不能报 completed 让人误以为可用
+            version_log["status"] = "needs_review"
+            version_log.setdefault("review_reasons", []).append("scanned_pdf_likely：文本层为空，需先 OCR")
+            logger.warn("检测到扫描版 PDF：文本层为空，产物不可用，需先 OCR")
+        else:
+            version_log["status"] = "completed" if verification.get("overall") == "pass" else "completed_with_review"
     except Exception as exc:  # noqa: BLE001
         version_log["status"] = "failed"
         version_log["error"] = str(exc)
@@ -246,7 +253,9 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     result = run(args)
     print("[run_pipeline] status=%s out=%s" % (result["status"], args.out_dir))
-    return 0 if result["status"] in ("completed", "completed_with_review") else 1
+    if result["status"] in ("completed", "completed_with_review"):
+        return 0
+    return 2 if result["status"] == "needs_review" else 1
 
 
 if __name__ == "__main__":

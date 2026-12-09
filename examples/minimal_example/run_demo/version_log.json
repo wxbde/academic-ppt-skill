@@ -1,39 +1,42 @@
 {
-  "pipeline_version": "1.0.0",
-  "started_at": "2026-12-09T16:09:48+08:00",
+  "pipeline_version": "1.1.0",
+  "started_at": "2026-12-10T00:32:00+08:00",
   "environment": {
     "python": "3.13.14",
     "platform": "Windows-11-10.0.26200-SP0",
     "executable": "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe"
   },
   "inputs": {
-    "paper": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\paper_sample.txt",
+    "paper": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\paper_sample.txt",
     "paper_sha256": "180dfd84af94793132e0f585fe49c3f3ad37e298012379ee6b446670bb5f6721",
-    "template": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\demo_template.pptx",
-    "template_sha256": "8b40d9f152c8368d18747b47a3eb51450fe1e821a2477239a80fe1d8302853dd",
+    "template": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\demo_template.pptx",
+    "template_sha256": "7b9ccae29af9655a13a2b7e80bed9e340ffb3451542cda57d4c804715ec509bd",
     "figures_dir": null,
     "max_figures": 1,
     "skip_export": false
   },
   "configs": {
-    "layout_rules": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\layout_rules.json",
-    "layout_rules_sha256": "36050f1b142fb26473a42db212b552b62e1a6c2bbd530b49590f03eb7bf617ea",
-    "font_pairs": "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\font_pairs.json",
+    "layout_rules": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\layout_rules.json",
+    "layout_rules_sha256": "f6cb1fee70b8d592caded3b9cb31932792f1974f9869746dc6d31e715c63712f",
+    "font_pairs": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\font_pairs.json",
     "font_pairs_sha256": "5c82d38fa963f9719458d23c88422fbb05978125011eead31c5d390732a3093f"
   },
   "script_hashes": {
     "analyze_template.py": "6f746b112616801e2760ad09aa001d0395d2c8a85291d92ed6b06ad211b47082",
-    "build_pptx.py": "ca7dbecb7bbbf6ddb254bbdcd0d233c1d68599d6e8630019f148d64b207b8498",
-    "chart_adapter.py": "81abf9a2344e7943e5a521bf2f0dfbc2705ef92d01c81c8de32f9dcf573d912e",
-    "common.py": "01193c45cd34dc703dd8f4f60ef90263d7b9f4702ec0654dd2834fb88179d4c1",
-    "consistency_check.py": "2161f9f799a752cf039516d613619840940b9ca2944efe1a5dd59a6ea144376c",
-    "export_render.py": "fa7c7dd884e4d4c1e4a3b83051d1206cc416179556df193f23e7f6335f876ea1",
-    "extract_paper.py": "6949a2e2e4fb78195858963a1359f36203e835673ceda6d47ef7196bdadf1420",
+    "build_pptx.py": "cc427f1d06c2e7c8f9625e642865d20fa0bb6a32e17a8ba8f1bc72454504a674",
+    "chart_adapter.py": "02d40a2e05ef3b273ceed00f3c65ab7f0eedf39b36af9ffd4dbfb24b9aaae872",
+    "check_env.py": "42eae0ba5463906284ab37d1ad1c02158192d322f8e64650aab6c2193add1042",
+    "common.py": "72f4b48406505f6f6792854505e069a51a1227860065598e508a5e2750aeba84",
+    "consistency_check.py": "afac114a8f6ee4df36b0d8f415123427385009b009136047d5f287fe63737806",
+    "export_render.py": "9c32d275f11f9b865a0f75942d84331a06351bf792b1466029fae9451645d104",
+    "extract_paper.py": "6c5507a0fae7855e53b1db905805ed191e8e125e2ebb965000b75ac381edb52b",
+    "harbor_run.py": "93718b1471da994fa6d704bfba0f6ce3381b5a0b4a6995d6ed8ebbdda2d36a76",
     "layout_engine.py": "10a012eee2f0b1ea6108a95927d6b4bbf21fe9ea5f22a0f0a01bc59f11939b0f",
     "make_demo_template.py": "821df3d2ba2b3366d87a943ca87c0a1cc91760b5772e01adfbeb192bd79cfea4",
-    "plan_deck.py": "a69242c10c93bc80d3ad5e777300696072a2217f21dd90cd6803dd1e9b936ef2",
-    "run_pipeline.py": "4409f9f35cebc0cc1b88b2d3bab3f4e3dbfe256100dfa55b677aa23a76f85dbd",
-    "verify.py": "e1e22531698fabe8194ecbc16a5341e9d3b30ac18fe39fb2b19c0f96f1e25183"
+    "plan_deck.py": "b219e267fcf88643512f681d3ae065ff09752dc55c4b0183ab493cb4bcce216b",
+    "run_pipeline.py": "596b69095f7a7aa1293db66d5d8c28cecd1367d85681208773ad96f65352690f",
+    "stencil.py": "f5c64a0409b62f0de51e9aa43a9f08601be4b85d250f4bb897db3b25d965ba3f",
+    "verify.py": "b98f5ee0849485bcd510ae7151807b4482519af87980d59cdb4af8183dc45ebc"
   },
   "steps": [
     {
@@ -41,14 +44,14 @@
       "script": "analyze_template.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 2.23,
+      "seconds": 0.6,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\analyze_template.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\analyze_template.py",
         "--template",
         "examples/minimal_example/demo_template.pptx",
         "--out",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\template_profile.json"
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\template_profile.json"
       ]
     },
     {
@@ -56,14 +59,14 @@
       "script": "extract_paper.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.99,
+      "seconds": 0.21,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\extract_paper.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\extract_paper.py",
         "--paper",
         "examples/minimal_example/paper_sample.txt",
         "--out",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\paper_profile.json"
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\paper_profile.json"
       ]
     },
     {
@@ -71,18 +74,18 @@
       "script": "plan_deck.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 1.04,
+      "seconds": 0.21,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\plan_deck.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\plan_deck.py",
         "--paper-profile",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\paper_profile.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\paper_profile.json",
         "--template-profile",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\template_profile.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\template_profile.json",
         "--out",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck_plan.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck_plan.json",
         "--rules",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\layout_rules.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\layout_rules.json",
         "--max-figures",
         "1"
       ]
@@ -92,22 +95,22 @@
       "script": "chart_adapter.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 1.56,
+      "seconds": 0.36,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\chart_adapter.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\chart_adapter.py",
         "--paper-profile",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\paper_profile.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\paper_profile.json",
         "--template-profile",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\template_profile.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\template_profile.json",
         "--deck-plan",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck_plan.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck_plan.json",
         "--out-dir",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo",
         "--font-config",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\font_pairs.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\font_pairs.json",
         "--rules",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\layout_rules.json"
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\layout_rules.json"
       ]
     },
     {
@@ -115,26 +118,26 @@
       "script": "build_pptx.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 2.53,
+      "seconds": 0.66,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\build_pptx.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\build_pptx.py",
         "--template",
         "examples/minimal_example/demo_template.pptx",
         "--deck-plan",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck_plan.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck_plan.json",
         "--chart-manifest",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\chart_manifest.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\chart_manifest.json",
         "--out",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck.pptx",
         "--run-dir",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo",
         "--template-profile",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\template_profile.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\template_profile.json",
         "--rules",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\layout_rules.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\layout_rules.json",
         "--font-config",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\font_pairs.json"
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\font_pairs.json"
       ]
     },
     {
@@ -142,22 +145,22 @@
       "script": "consistency_check.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 2.2,
+      "seconds": 0.59,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\consistency_check.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\consistency_check.py",
         "--pptx",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck.pptx",
         "--deck-plan",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck_plan.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck_plan.json",
         "--chart-manifest",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\chart_manifest.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\chart_manifest.json",
         "--inheritance",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\inheritance_report.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\inheritance_report.json",
         "--out",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\self_check.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\self_check.json",
         "--rules",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\config\\layout_rules.json"
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\config\\layout_rules.json"
       ]
     },
     {
@@ -165,14 +168,14 @@
       "script": "export_render.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 25.19,
+      "seconds": 10.47,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\export_render.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\export_render.py",
         "--pptx",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck.pptx",
         "--out-dir",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo"
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo"
       ]
     },
     {
@@ -180,25 +183,25 @@
       "script": "verify.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 2.13,
+      "seconds": 0.52,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\scripts\\verify.py",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\verify.py",
         "--deck-plan",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck_plan.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck_plan.json",
         "--pptx",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\deck.pptx",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\deck.pptx",
         "--self-check",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\self_check.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\self_check.json",
         "--export-report",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\export_report.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\export_report.json",
         "--inheritance",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo\\inheritance_report.json",
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo\\inheritance_report.json",
         "--out-dir",
-        "D:\\workbuddy\\2026-12-09-15-27-39\\academic-ppt-skill\\examples\\minimal_example\\run_demo"
+        "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\run_demo"
       ]
     }
   ],
   "status": "completed",
-  "finished_at": "2026-12-09T16:10:26+08:00"
+  "finished_at": "2026-12-10T00:32:14+08:00"
 }
