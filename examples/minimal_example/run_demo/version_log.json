@@ -1,16 +1,16 @@
 {
-  "pipeline_version": "1.1.0",
-  "started_at": "2026-12-10T00:32:00+08:00",
+  "pipeline_version": "1.2.0",
+  "started_at": "2026-12-10T15:38:30+08:00",
   "environment": {
     "python": "3.13.14",
-    "platform": "Windows-11-10.0.26200-SP0",
+    "platform": "Windows-11-10.0.26300-SP0",
     "executable": "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe"
   },
   "inputs": {
     "paper": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\paper_sample.txt",
     "paper_sha256": "180dfd84af94793132e0f585fe49c3f3ad37e298012379ee6b446670bb5f6721",
     "template": "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\examples\\minimal_example\\demo_template.pptx",
-    "template_sha256": "7b9ccae29af9655a13a2b7e80bed9e340ffb3451542cda57d4c804715ec509bd",
+    "template_sha256": "4f3143b90e12c664145b0722292510a50ff39d1d935341eb4175bd758da5e6f7",
     "figures_dir": null,
     "max_figures": 1,
     "skip_export": false
@@ -26,7 +26,7 @@
     "build_pptx.py": "cc427f1d06c2e7c8f9625e642865d20fa0bb6a32e17a8ba8f1bc72454504a674",
     "chart_adapter.py": "02d40a2e05ef3b273ceed00f3c65ab7f0eedf39b36af9ffd4dbfb24b9aaae872",
     "check_env.py": "42eae0ba5463906284ab37d1ad1c02158192d322f8e64650aab6c2193add1042",
-    "common.py": "72f4b48406505f6f6792854505e069a51a1227860065598e508a5e2750aeba84",
+    "common.py": "174b8517dcc79cd717c1f16bacd0e148cb179e279fc9cc4334d2b86460e5aa60",
     "consistency_check.py": "afac114a8f6ee4df36b0d8f415123427385009b009136047d5f287fe63737806",
     "export_render.py": "9c32d275f11f9b865a0f75942d84331a06351bf792b1466029fae9451645d104",
     "extract_paper.py": "6c5507a0fae7855e53b1db905805ed191e8e125e2ebb965000b75ac381edb52b",
@@ -34,7 +34,7 @@
     "layout_engine.py": "10a012eee2f0b1ea6108a95927d6b4bbf21fe9ea5f22a0f0a01bc59f11939b0f",
     "make_demo_template.py": "821df3d2ba2b3366d87a943ca87c0a1cc91760b5772e01adfbeb192bd79cfea4",
     "plan_deck.py": "b219e267fcf88643512f681d3ae065ff09752dc55c4b0183ab493cb4bcce216b",
-    "run_pipeline.py": "596b69095f7a7aa1293db66d5d8c28cecd1367d85681208773ad96f65352690f",
+    "run_pipeline.py": "32ab9b283d5de3121ca53da897982b8b8eafa0807af9bbb2909bb90cdcb9f6d3",
     "stencil.py": "f5c64a0409b62f0de51e9aa43a9f08601be4b85d250f4bb897db3b25d965ba3f",
     "verify.py": "b98f5ee0849485bcd510ae7151807b4482519af87980d59cdb4af8183dc45ebc"
   },
@@ -44,7 +44,7 @@
       "script": "analyze_template.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.6,
+      "seconds": 1.49,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\analyze_template.py",
@@ -59,7 +59,7 @@
       "script": "extract_paper.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.21,
+      "seconds": 0.49,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\extract_paper.py",
@@ -74,7 +74,7 @@
       "script": "plan_deck.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.21,
+      "seconds": 0.52,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\plan_deck.py",
@@ -95,7 +95,7 @@
       "script": "chart_adapter.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.36,
+      "seconds": 1.0,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\chart_adapter.py",
@@ -118,7 +118,7 @@
       "script": "build_pptx.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.66,
+      "seconds": 1.42,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\build_pptx.py",
@@ -145,7 +145,7 @@
       "script": "consistency_check.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.59,
+      "seconds": 1.16,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\consistency_check.py",
@@ -168,7 +168,7 @@
       "script": "export_render.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 10.47,
+      "seconds": 21.95,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\export_render.py",
@@ -183,7 +183,7 @@
       "script": "verify.py",
       "returncode": 0,
       "status": "ok",
-      "seconds": 0.52,
+      "seconds": 1.02,
       "command": [
         "C:\\Users\\21718\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
         "C:\\Users\\21718\\.workbuddy\\skills\\academic-ppt-adapter\\scripts\\verify.py",
@@ -203,5 +203,5 @@
     }
   ],
   "status": "completed",
-  "finished_at": "2026-12-10T00:32:14+08:00"
+  "finished_at": "2026-12-10T15:39:00+08:00"
 }

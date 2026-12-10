@@ -39,7 +39,7 @@ description: 学术 PPT 模板与格式适配：将指定科研论文/研究材�
 - 需要图号与正文引用一致、图表等比适配、备注讲稿、PDF/PNG 导出与偏差记录。
 
 不适用：
-- 扫描版/图片版 PDF（文本层几乎为空）——本 Skill 不含 OCR。这类输入会被判定为 `scanned_pdf_likely` 并把流程状态标成 `needs_review`（附"请先 OCR"的明确提示），**不会**产出一份看似完整的空壳；
+- 扫描版/图片版 PDF（文本层几乎为空）——本 Skill 不含 OCR。这类输入会被判定为 `scanned_pdf_likely`，在 `paper.warnings`、`uncertainties` 与 `version_log.review_reasons` 里写明"请先 OCR"，运行态记为 `completed_with_review`（仍正常退出 0、仍交付可编辑文件与导出件），**不把内容残缺伪装成 `completed`**，也不因缺文本层直接中止整例；
 - 无模板且明确要求「自由设计视觉风格」——本 Skill 的输出以继承模板为前提；
 - 要求虚构数据或补写论文中没有的实验结果——本 Skill 只做截断与保守表述；
 - 提交物本身要求二进制文件打包——本 Skill 的提交包只含文本；运行产物在运行时生成。

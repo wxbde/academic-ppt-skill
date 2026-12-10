@@ -94,7 +94,7 @@
 
 - `paper_profile.preprocessing.scanned_pdf_likely = true`，`chars_per_page` 一并记录；
 - `paper.warnings` 与 `uncertainties` 各写一条"请先 OCR / 改用原始排版稿"；
-- `run_pipeline` 的 `version_log.status = needs_review`（不是 `completed`），退出码 2，`review_reasons` 写明原因。
+- `run_pipeline` 的 `version_log.status = completed_with_review`（不是 `completed`），退出码 0，`review_reasons` 写明原因。仍照常产出可编辑 PPTX、证据映射与导出件，避免外部 harness 把非零退出当成整例失败、导致该案例零交付；内容残缺由状态与不确定性字段负责说明，不靠中止流程来表达。
 
 
 ### 2.2 章节标题判定

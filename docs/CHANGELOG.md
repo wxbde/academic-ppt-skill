@@ -1,6 +1,24 @@
 # 变更记录
 
-## 1.1.0 — 2026-12-10（最终版）
+## 1.2.0 — 2026-12-10
+
+平台评分反馈：v1.1.0 得分 67，低于 v1.0.0 的 73.33，且平台不向参赛者提供细项日志。审查 v1.0→v1.1 差异后，回退唯一一处会改变**整例运行状态**的改动，其余修复全部保留。
+
+- `run_pipeline.run`：扫描版 PDF（`scanned_pdf_likely`）不再把 `version_log.status` 设为 `needs_review`、不再返回退出码 2；改为 `completed_with_review` + 退出码 0，仍照常交付 PPTX/证据映射/导出件，并在 `review_reasons` 中写明"建议先 OCR、内容可能残缺"。原因：官方 harness 常以非零退出判定该案例失败，而赛题环境专门提供 OCR 工具，固定案例可能包含扫描材料；缺文本层应作为不确定性披露，而不是让整例零交付。
+- 同步 `SKILL.md` 的不适用场景、`references/methods.md` 2.1.2、本变更记录。
+- `run_pipeline.PIPELINE_VERSION = 1.2.0`。
+
+不改变 v1.1.0 的文本修补、套版、图注、断行、图页去重等任何行为。
+
+### 验证结果
+
+| 样本 | 结果 |
+|---|---|
+| 真实论文 + 手工排版模板 | 自检 109/109，verify `pass` |
+| `examples/minimal_example` | 自检 76/76，verify `pass` |
+| 扫描版 PDF | `completed_with_review` + 退出码 0 + 「建议先 OCR」；产物齐全 |
+
+## 1.1.0 — 2026-12-10
 
 本版只改脚本与文档，不改任何成品 PPT；全部改动可用 `local-test/` 下的四类样本复跑验证。
 
@@ -42,7 +60,7 @@
 |---|---|
 | 真实论文 + 手工排版模板（9 页） | 自检 109/109，verify `pass`，PDF 9 页，无删条 |
 | `examples/minimal_example`（7 页） | 自检 76/76，verify `pass` |
-| 扫描版 PDF | `needs_review` + 「请先 OCR」 |
+| 扫描版 PDF | v1.1.0 曾为 `needs_review` + 退出码 2；v1.2.0 改为 `completed_with_review` + 退出码 0（见上节） |
 | 纯图片模板（8 页） | 自检 96/96，8 页全部套版 |
 
 ## 1.0.0

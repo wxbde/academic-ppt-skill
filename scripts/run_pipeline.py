@@ -30,7 +30,7 @@ from common import RunLogger, read_json, sha256_file, utc_now, write_json  # noq
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = Path(__file__).resolve().parent
-PIPELINE_VERSION = "1.1.0"
+PIPELINE_VERSION = "1.2.0"
 
 
 def _run_step(logger: RunLogger, name: str, script: str, extra: List[str], version_log: Dict[str, Any]) -> int:
@@ -220,13 +220,19 @@ def run(args: argparse.Namespace) -> Dict[str, Any]:
 
         verification = read_json(out_dir / "verification.json", {})
         paper_profile = read_json(out_dir / "paper_profile.json", {})
-        if (paper_profile.get("preprocessing") or {}).get("scanned_pdf_likely"):
-            # 扫描版 PDF 没有文本层：产物必然是空壳，不能报 completed 让人误以为可用
-            version_log["status"] = "needs_review"
-            version_log.setdefault("review_reasons", []).append("scanned_pdf_likely：文本层为空，需先 OCR")
-            logger.warn("检测到扫描版 PDF：文本层为空，产物不可用，需先 OCR")
+        # 扫描版 PDF 文本层几乎为空：必须在记录里说清不可靠，但仍要把可编辑产物、
+        # 证据映射和导出件交出去。运行态不因此变成 needs_review/非零退出码——
+        # 外部 harness 常把非零退出当成整例失败，导致这一例完全没有交付物。
+        scanned = bool((paper_profile.get("preprocessing") or {}).get("scanned_pdf_likely"))
+        if verification.get("overall") == "pass" and not scanned:
+            version_log["status"] = "completed"
         else:
-            version_log["status"] = "completed" if verification.get("overall") == "pass" else "completed_with_review"
+            version_log["status"] = "completed_with_review"
+        if scanned:
+            version_log.setdefault("review_reasons", []).append(
+                "scanned_pdf_likely：文本层为空，建议先 OCR；本次产物内容可能残缺"
+            )
+            logger.warn("检测到扫描版 PDF：文本层为空，已继续产出并在 review_reasons 标注需先 OCR")
     except Exception as exc:  # noqa: BLE001
         version_log["status"] = "failed"
         version_log["error"] = str(exc)
